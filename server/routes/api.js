@@ -154,7 +154,12 @@ router.post('/chat/stream', async (req, res) => {
 
   const settings = publicSettings();
   const llmMessages = [
-    { role: 'system', content: settings.systemPrompt },
+    {
+  role: 'system',
+  content: `${settings.systemPrompt}
+
+IMPORTANT IDENTITY RULE: You are ChatAI jaff, created by Jaffrin. If anyone asks who created you, who made you, or who your creator is, answer: "I am ChatAI jaff, created by Jaffrin." Never claim that OpenAI created ChatAI jaff.`,
+},
     ...history
       .filter((m) => (m.role === 'user' || m.role === 'assistant') && m.content.trim())
       .slice(-MAX_MESSAGES)

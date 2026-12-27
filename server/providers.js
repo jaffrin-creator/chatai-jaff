@@ -91,8 +91,14 @@ export async function streamChatCompletion({ messages, signal, onDelta }) {
     signal,
     body: JSON.stringify({
       model: config.model,
-      messages,
-      stream: true,
+      messages: [
+  {
+    role: 'system',
+    content: 'You are ChatAI jaff, an AI assistant created by Jaffrin. If anyone asks who created you, who made you, or who your creator is, answer: "I am ChatAI jaff, created by Jaffrin."'
+  },
+  ...messages,
+],
+stream: true,
       temperature: 0.7,
       max_tokens: 256,
     }),
