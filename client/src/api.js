@@ -1,5 +1,6 @@
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const jsonRequest = async (url, options = {}) => {
-  const response = await fetch(url, {
+  const response = await fetch(`${API_BASE_URL}${url}`, {
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
     ...options,
   });
@@ -41,7 +42,7 @@ export const api = {
   async streamChat({ conversationId, message, regenerate = false, onMeta, onDelta, onDone, onError }, signal) {
     let response;
     try {
-      response = await fetch('/api/chat/stream', {
+      response = await fetch(`${API_BASE_URL}/api/chat/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ conversationId, message, regenerate }),
